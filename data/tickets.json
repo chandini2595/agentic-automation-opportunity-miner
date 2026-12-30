@@ -1,0 +1,656 @@
+{
+  "period_days": 30,
+  "note": "Synthetic mock tickets. No real employee or company data.",
+  "tickets": [
+    {
+      "id": "T-001",
+      "department": "IT",
+      "title": "Locked out of account",
+      "description": "I forgot my password and cannot sign in to my laptop account.",
+      "channel": "email",
+      "handling_minutes": 6,
+      "requester_role": "manager",
+      "submitted_day": 3
+    },
+    {
+      "id": "T-002",
+      "department": "IT",
+      "title": "Password expired",
+      "description": "My password expired this morning, please reset my login credentials.",
+      "channel": "chat",
+      "handling_minutes": 9,
+      "requester_role": "contractor",
+      "submitted_day": 5
+    },
+    {
+      "id": "T-003",
+      "department": "IT",
+      "title": "Reset MFA and password",
+      "description": "I changed phones and need my password and MFA reset to log in.",
+      "channel": "phone",
+      "handling_minutes": 12,
+      "requester_role": "new_joiner",
+      "submitted_day": 7
+    },
+    {
+      "id": "T-004",
+      "department": "IT",
+      "title": "Cannot log in after leave",
+      "description": "Returning from leave, my account is locked and password reset link is not working.",
+      "channel": "portal",
+      "handling_minutes": 8,
+      "requester_role": "employee",
+      "submitted_day": 9
+    },
+    {
+      "id": "T-005",
+      "department": "IT",
+      "title": "SSO login failing",
+      "description": "Single sign-on rejects my password; please unlock my account.",
+      "channel": "email",
+      "handling_minutes": 11,
+      "requester_role": "manager",
+      "submitted_day": 11
+    },
+    {
+      "id": "T-006",
+      "department": "IT",
+      "title": "New joiner password setup",
+      "description": "New starter cannot set an initial password for their account.",
+      "channel": "chat",
+      "handling_minutes": 7,
+      "requester_role": "contractor",
+      "submitted_day": 13
+    },
+    {
+      "id": "T-007",
+      "department": "IT",
+      "title": "Password reset for VPN account",
+      "description": "My VPN password is not accepted, please reset it.",
+      "channel": "phone",
+      "handling_minutes": 10,
+      "requester_role": "new_joiner",
+      "submitted_day": 15
+    },
+    {
+      "id": "T-008",
+      "department": "IT",
+      "title": "Account locked after attempts",
+      "description": "Too many login attempts locked my account, need a password reset.",
+      "channel": "portal",
+      "handling_minutes": 6,
+      "requester_role": "employee",
+      "submitted_day": 17
+    },
+    {
+      "id": "T-009",
+      "department": "IT",
+      "title": "VPN keeps disconnecting",
+      "description": "Remote VPN connection drops every few minutes while working from home.",
+      "channel": "email",
+      "handling_minutes": 10,
+      "requester_role": "manager",
+      "submitted_day": 19
+    },
+    {
+      "id": "T-010",
+      "department": "IT",
+      "title": "Cannot connect to VPN",
+      "description": "VPN client fails to connect from home network with a timeout.",
+      "channel": "chat",
+      "handling_minutes": 13,
+      "requester_role": "contractor",
+      "submitted_day": 21
+    },
+    {
+      "id": "T-011",
+      "department": "IT",
+      "title": "VPN access for contractor",
+      "description": "Please grant VPN remote access for a contractor starting Monday.",
+      "channel": "phone",
+      "handling_minutes": 16,
+      "requester_role": "new_joiner",
+      "submitted_day": 23
+    },
+    {
+      "id": "T-012",
+      "department": "IT",
+      "title": "Slow VPN tunnel",
+      "description": "VPN is very slow when accessing internal file shares remotely.",
+      "channel": "portal",
+      "handling_minutes": 19,
+      "requester_role": "employee",
+      "submitted_day": 25
+    },
+    {
+      "id": "T-013",
+      "department": "IT",
+      "title": "VPN certificate error",
+      "description": "VPN shows a certificate error and will not establish a tunnel.",
+      "channel": "email",
+      "handling_minutes": 11,
+      "requester_role": "manager",
+      "submitted_day": 27
+    },
+    {
+      "id": "T-014",
+      "department": "IT",
+      "title": "Remote access request",
+      "description": "I need remote access via VPN for travel next week.",
+      "channel": "chat",
+      "handling_minutes": 14,
+      "requester_role": "contractor",
+      "submitted_day": 1
+    },
+    {
+      "id": "T-015",
+      "department": "IT",
+      "title": "VPN drops on video calls",
+      "description": "VPN disconnects during video calls from home.",
+      "channel": "phone",
+      "handling_minutes": 17,
+      "requester_role": "new_joiner",
+      "submitted_day": 3
+    },
+    {
+      "id": "T-016",
+      "department": "IT",
+      "title": "Access to analytics dashboard",
+      "description": "Please grant access to the analytics dashboard for my team.",
+      "channel": "portal",
+      "handling_minutes": 12,
+      "requester_role": "employee",
+      "submitted_day": 5
+    },
+    {
+      "id": "T-017",
+      "department": "IT",
+      "title": "License for design tool",
+      "description": "Requesting a software license and access to the design application.",
+      "channel": "email",
+      "handling_minutes": 15,
+      "requester_role": "manager",
+      "submitted_day": 7
+    },
+    {
+      "id": "T-018",
+      "department": "IT",
+      "title": "CRM access needed",
+      "description": "I need CRM access to view customer accounts for my new role.",
+      "channel": "chat",
+      "handling_minutes": 18,
+      "requester_role": "contractor",
+      "submitted_day": 9
+    },
+    {
+      "id": "T-019",
+      "department": "IT",
+      "title": "Access to code repository",
+      "description": "Please add me to the code repository with developer access.",
+      "channel": "phone",
+      "handling_minutes": 21,
+      "requester_role": "new_joiner",
+      "submitted_day": 11
+    },
+    {
+      "id": "T-020",
+      "department": "IT",
+      "title": "Database read access",
+      "description": "Request read-only database access for reporting.",
+      "channel": "portal",
+      "handling_minutes": 24,
+      "requester_role": "employee",
+      "submitted_day": 13
+    },
+    {
+      "id": "T-021",
+      "department": "IT",
+      "title": "SharePoint site access",
+      "description": "I cannot open the team SharePoint site, please grant access.",
+      "channel": "email",
+      "handling_minutes": 13,
+      "requester_role": "manager",
+      "submitted_day": 15
+    },
+    {
+      "id": "T-022",
+      "department": "HR",
+      "title": "How much leave do I have",
+      "description": "Can you tell me my remaining annual leave balance?",
+      "channel": "chat",
+      "handling_minutes": 5,
+      "requester_role": "contractor",
+      "submitted_day": 17
+    },
+    {
+      "id": "T-023",
+      "department": "HR",
+      "title": "PTO balance check",
+      "description": "What is my current PTO balance and carry-over?",
+      "channel": "phone",
+      "handling_minutes": 8,
+      "requester_role": "new_joiner",
+      "submitted_day": 19
+    },
+    {
+      "id": "T-024",
+      "department": "HR",
+      "title": "Sick leave remaining",
+      "description": "How many sick leave days do I have left this year?",
+      "channel": "portal",
+      "handling_minutes": 5,
+      "requester_role": "employee",
+      "submitted_day": 21
+    },
+    {
+      "id": "T-025",
+      "department": "HR",
+      "title": "Leave balance before booking",
+      "description": "Checking my vacation balance before booking time off.",
+      "channel": "email",
+      "handling_minutes": 8,
+      "requester_role": "manager",
+      "submitted_day": 23
+    },
+    {
+      "id": "T-026",
+      "department": "HR",
+      "title": "Parental leave entitlement",
+      "description": "How much parental leave am I entitled to and what is my balance?",
+      "channel": "chat",
+      "handling_minutes": 5,
+      "requester_role": "contractor",
+      "submitted_day": 25
+    },
+    {
+      "id": "T-027",
+      "department": "HR",
+      "title": "Leave accrual question",
+      "description": "How does my leave accrue each month and what is my balance?",
+      "channel": "phone",
+      "handling_minutes": 8,
+      "requester_role": "new_joiner",
+      "submitted_day": 27
+    },
+    {
+      "id": "T-028",
+      "department": "HR",
+      "title": "Time off balance mismatch",
+      "description": "My leave balance looks wrong after my last holiday.",
+      "channel": "portal",
+      "handling_minutes": 5,
+      "requester_role": "employee",
+      "submitted_day": 1
+    },
+    {
+      "id": "T-029",
+      "department": "HR",
+      "title": "Copy of last payslip",
+      "description": "Please send a copy of my most recent payslip.",
+      "channel": "email",
+      "handling_minutes": 4,
+      "requester_role": "manager",
+      "submitted_day": 3
+    },
+    {
+      "id": "T-030",
+      "department": "HR",
+      "title": "Payslip for mortgage",
+      "description": "I need my last three payslips for a mortgage application.",
+      "channel": "chat",
+      "handling_minutes": 7,
+      "requester_role": "contractor",
+      "submitted_day": 5
+    },
+    {
+      "id": "T-031",
+      "department": "HR",
+      "title": "Missing payslip",
+      "description": "My payslip for this month is missing from the portal.",
+      "channel": "phone",
+      "handling_minutes": 5,
+      "requester_role": "new_joiner",
+      "submitted_day": 7
+    },
+    {
+      "id": "T-032",
+      "department": "HR",
+      "title": "Pay stub request",
+      "description": "Can I get a pay stub showing year-to-date earnings?",
+      "channel": "portal",
+      "handling_minutes": 8,
+      "requester_role": "employee",
+      "submitted_day": 9
+    },
+    {
+      "id": "T-033",
+      "department": "HR",
+      "title": "Historical payslip",
+      "description": "Requesting a payslip from six months ago for records.",
+      "channel": "email",
+      "handling_minutes": 6,
+      "requester_role": "manager",
+      "submitted_day": 11
+    },
+    {
+      "id": "T-034",
+      "department": "HR",
+      "title": "Update home address",
+      "description": "I moved house, please update my home address on file.",
+      "channel": "chat",
+      "handling_minutes": 5,
+      "requester_role": "contractor",
+      "submitted_day": 13
+    },
+    {
+      "id": "T-035",
+      "department": "HR",
+      "title": "Change mailing address",
+      "description": "Please change my mailing address for payroll letters.",
+      "channel": "phone",
+      "handling_minutes": 8,
+      "requester_role": "new_joiner",
+      "submitted_day": 15
+    },
+    {
+      "id": "T-036",
+      "department": "HR",
+      "title": "Address update after move",
+      "description": "Updating my residential address following a relocation.",
+      "channel": "portal",
+      "handling_minutes": 6,
+      "requester_role": "employee",
+      "submitted_day": 17
+    },
+    {
+      "id": "T-037",
+      "department": "HR",
+      "title": "Wrong address on record",
+      "description": "My address on the HR record is outdated, please correct it.",
+      "channel": "email",
+      "handling_minutes": 9,
+      "requester_role": "manager",
+      "submitted_day": 19
+    },
+    {
+      "id": "T-038",
+      "department": "HR",
+      "title": "Emergency contact and address",
+      "description": "Please update my address and emergency contact details.",
+      "channel": "chat",
+      "handling_minutes": 7,
+      "requester_role": "contractor",
+      "submitted_day": 21
+    },
+    {
+      "id": "T-039",
+      "department": "Finance",
+      "title": "Invoice payment status",
+      "description": "What is the payment status of invoice INV-1042 from our supplier?",
+      "channel": "phone",
+      "handling_minutes": 8,
+      "requester_role": "new_joiner",
+      "submitted_day": 23
+    },
+    {
+      "id": "T-040",
+      "department": "Finance",
+      "title": "When will invoice be paid",
+      "description": "Supplier is chasing payment, when will this invoice be paid?",
+      "channel": "portal",
+      "handling_minutes": 11,
+      "requester_role": "employee",
+      "submitted_day": 25
+    },
+    {
+      "id": "T-041",
+      "department": "Finance",
+      "title": "Invoice stuck in approval",
+      "description": "An invoice has been stuck in approval for two weeks.",
+      "channel": "email",
+      "handling_minutes": 14,
+      "requester_role": "manager",
+      "submitted_day": 27
+    },
+    {
+      "id": "T-042",
+      "department": "Finance",
+      "title": "Duplicate invoice query",
+      "description": "We received a duplicate invoice, has the original been paid?",
+      "channel": "chat",
+      "handling_minutes": 8,
+      "requester_role": "contractor",
+      "submitted_day": 1
+    },
+    {
+      "id": "T-043",
+      "department": "Finance",
+      "title": "Invoice amount mismatch",
+      "description": "Invoice total does not match the purchase order amount.",
+      "channel": "phone",
+      "handling_minutes": 11,
+      "requester_role": "new_joiner",
+      "submitted_day": 3
+    },
+    {
+      "id": "T-044",
+      "department": "Finance",
+      "title": "Remittance advice request",
+      "description": "Please send remittance advice for the paid invoice.",
+      "channel": "portal",
+      "handling_minutes": 14,
+      "requester_role": "employee",
+      "submitted_day": 5
+    },
+    {
+      "id": "T-045",
+      "department": "Finance",
+      "title": "Overdue invoice escalation",
+      "description": "Overdue invoice needs escalation before supplier pauses service.",
+      "channel": "email",
+      "handling_minutes": 8,
+      "requester_role": "manager",
+      "submitted_day": 7
+    },
+    {
+      "id": "T-046",
+      "department": "Finance",
+      "title": "Expense claim status",
+      "description": "What is the status of my expense reimbursement claim?",
+      "channel": "chat",
+      "handling_minutes": 10,
+      "requester_role": "contractor",
+      "submitted_day": 9
+    },
+    {
+      "id": "T-047",
+      "department": "Finance",
+      "title": "Travel expenses rejected",
+      "description": "My travel expense report was rejected, what receipt is missing?",
+      "channel": "phone",
+      "handling_minutes": 13,
+      "requester_role": "new_joiner",
+      "submitted_day": 11
+    },
+    {
+      "id": "T-048",
+      "department": "Finance",
+      "title": "Mileage reimbursement",
+      "description": "How do I claim mileage reimbursement for client travel?",
+      "channel": "portal",
+      "handling_minutes": 16,
+      "requester_role": "employee",
+      "submitted_day": 13
+    },
+    {
+      "id": "T-049",
+      "department": "Finance",
+      "title": "Expense policy limit",
+      "description": "What is the meal expense limit for overnight travel?",
+      "channel": "email",
+      "handling_minutes": 10,
+      "requester_role": "manager",
+      "submitted_day": 15
+    },
+    {
+      "id": "T-050",
+      "department": "Finance",
+      "title": "Receipt upload issue",
+      "description": "Cannot upload receipts to my expense claim.",
+      "channel": "chat",
+      "handling_minutes": 13,
+      "requester_role": "contractor",
+      "submitted_day": 17
+    },
+    {
+      "id": "T-051",
+      "department": "Finance",
+      "title": "Reimbursement delayed",
+      "description": "Expense reimbursement has not arrived after approval.",
+      "channel": "phone",
+      "handling_minutes": 16,
+      "requester_role": "new_joiner",
+      "submitted_day": 19
+    },
+    {
+      "id": "T-052",
+      "department": "Legal",
+      "title": "NDA review for vendor",
+      "description": "Please review this vendor NDA before we share product plans.",
+      "channel": "portal",
+      "handling_minutes": 45,
+      "requester_role": "employee",
+      "submitted_day": 21
+    },
+    {
+      "id": "T-053",
+      "department": "Legal",
+      "title": "Mutual NDA request",
+      "description": "We need a mutual NDA drafted for a partner discussion.",
+      "channel": "email",
+      "handling_minutes": 48,
+      "requester_role": "manager",
+      "submitted_day": 23
+    },
+    {
+      "id": "T-054",
+      "department": "Legal",
+      "title": "NDA clause question",
+      "description": "Can Legal review the confidentiality clause in this NDA?",
+      "channel": "chat",
+      "handling_minutes": 51,
+      "requester_role": "contractor",
+      "submitted_day": 25
+    },
+    {
+      "id": "T-055",
+      "department": "Legal",
+      "title": "NDA renewal",
+      "description": "Existing NDA expires soon, please review renewal terms.",
+      "channel": "phone",
+      "handling_minutes": 54,
+      "requester_role": "new_joiner",
+      "submitted_day": 27
+    },
+    {
+      "id": "T-056",
+      "department": "Legal",
+      "title": "NDA for contractor",
+      "description": "Contractor needs an NDA reviewed and signed before starting.",
+      "channel": "portal",
+      "handling_minutes": 57,
+      "requester_role": "employee",
+      "submitted_day": 1
+    },
+    {
+      "id": "T-057",
+      "department": "Legal",
+      "title": "Termination clause lookup",
+      "description": "What does the termination clause say in our master agreement?",
+      "channel": "email",
+      "handling_minutes": 20,
+      "requester_role": "manager",
+      "submitted_day": 3
+    },
+    {
+      "id": "T-058",
+      "department": "Legal",
+      "title": "Contract renewal terms",
+      "description": "Please check the renewal and notice period clause in the contract.",
+      "channel": "chat",
+      "handling_minutes": 23,
+      "requester_role": "contractor",
+      "submitted_day": 5
+    },
+    {
+      "id": "T-059",
+      "department": "Legal",
+      "title": "Liability cap in agreement",
+      "description": "What is the liability cap clause in the signed agreement?",
+      "channel": "phone",
+      "handling_minutes": 26,
+      "requester_role": "new_joiner",
+      "submitted_day": 7
+    },
+    {
+      "id": "T-060",
+      "department": "Legal",
+      "title": "Data protection clause",
+      "description": "Does the contract include a data protection clause for processors?",
+      "channel": "portal",
+      "handling_minutes": 29,
+      "requester_role": "employee",
+      "submitted_day": 9
+    },
+    {
+      "id": "T-061",
+      "department": "IT",
+      "title": "Laptop for new starter",
+      "description": "New joiner needs a laptop and monitor ordered for day one.",
+      "channel": "email",
+      "handling_minutes": 15,
+      "requester_role": "manager",
+      "submitted_day": 11
+    },
+    {
+      "id": "T-062",
+      "department": "IT",
+      "title": "Onboarding equipment request",
+      "description": "Please arrange equipment for a new employee starting Monday.",
+      "channel": "chat",
+      "handling_minutes": 18,
+      "requester_role": "contractor",
+      "submitted_day": 13
+    },
+    {
+      "id": "T-063",
+      "department": "IT",
+      "title": "Replacement headset",
+      "description": "My headset broke, request a replacement for onboarding calls.",
+      "channel": "phone",
+      "handling_minutes": 21,
+      "requester_role": "new_joiner",
+      "submitted_day": 15
+    },
+    {
+      "id": "T-064",
+      "department": "IT",
+      "title": "New hire accounts and laptop",
+      "description": "Set up accounts and laptop equipment for the incoming hire.",
+      "channel": "portal",
+      "handling_minutes": 24,
+      "requester_role": "employee",
+      "submitted_day": 17
+    },
+    {
+      "id": "T-065",
+      "department": "IT",
+      "title": "Docking station request",
+      "description": "Requesting a docking station and second monitor.",
+      "channel": "email",
+      "handling_minutes": 27,
+      "requester_role": "manager",
+      "submitted_day": 19
+    }
+  ]
+}
