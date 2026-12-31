@@ -171,3 +171,40 @@ class TestPipelineAndEval(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReportExport(unittest.TestCase):
+    """Markdown/CSV backlog exports render the ranked pipeline result."""
+
+    @classmethod
+    def setUpClass(cls):
+        from opportunity_miner.pipeline import run_pipeline
+        cls.result = run_pipeline()
+
+    def test_csv_has_header_and_one_row_per_opportunity(self):
+        from opportunity_miner.report import to_csv
+        lines = to_csv(self.result).strip().splitlines()
+        self.assertTrue(lines[0].startswith("rank,workflow,label"))
+        self.assertEqual(len(lines) - 1, len(self.result.opportunities))
+
+    def test_csv_top_limits_rows(self):
+        from opportunity_miner.report import to_csv
+        self.assertEqual(len(to_csv(self.result, top=3).strip().splitlines()), 4)
+
+    def test_markdown_report_has_table_and_detail(self):
+        from opportunity_miner.report import to_markdown
+        report = to_markdown(self.result)
+        self.assertIn("# Automation Opportunity Backlog", report)
+        self.assertIn("| # | Workflow |", report)
+        self.assertIn("## Top opportunity detail", report)
+        # Guardrail-blocked work is present but ranked last.
+        self.assertIn("blocked_keep_human", report)
+
+    def test_cli_markdown_format_runs(self):
+        import io
+        from contextlib import redirect_stdout
+        from opportunity_miner.cli import main
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main(["--format", "markdown", "--top", "5"]), 0)
+        self.assertIn("Automation Opportunity Backlog", out.getvalue())
