@@ -72,10 +72,14 @@ python3 -m opportunity_miner.cli --trace
 # Machine-readable output
 python3 -m opportunity_miner.cli --json
 
+# Shareable backlog report (Markdown for docs, CSV for spreadsheets)
+python3 -m opportunity_miner.cli --format markdown --output backlog.md
+python3 -m opportunity_miner.cli --format csv --top 11
+
 # Web dashboard (then open http://127.0.0.1:8000)
 python3 -m opportunity_miner.web --port 8000
 
-# Tests (28 unit tests)
+# Tests (32 unit tests)
 python3 -m unittest discover -s tests -v
 
 # Evaluation against golden labels
@@ -112,7 +116,7 @@ From `python3 eval/run_eval.py` on the bundled mock data:
 | Classifier accuracy vs golden labels | 1.000 (65/65) |
 | Mean cluster purity | 1.000 |
 | Precision@5 (ranked top-5 vs expected top-5) | 0.600 (3/5) |
-| Unit tests | 28 passing |
+| Unit tests | 32 passing |
 
 The precision@5 gap is informative, not hidden: the golden "expected top"
 list was written from volume × automatability intuition (password resets,
@@ -192,9 +196,10 @@ agentic-automation-opportunity-miner/
 │   ├── profiles.py           # explicit workflow assumptions
 │   ├── pipeline.py           # orchestrator + trace
 │   ├── cli.py                # command-line report
+│   ├── report.py             # Markdown/CSV backlog export
 │   └── web.py                # stdlib web dashboard
 ├── eval/run_eval.py
-└── tests/test_miner.py       # 28 unit tests
+└── tests/test_miner.py       # 32 unit tests
 ```
 
 ## Author
