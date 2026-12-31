@@ -1,13 +1,14 @@
 """CLI: ranked automation opportunities with optional agent trace.
 
 Usage:
-    python3 -m opportunity_miner.cli [--top N] [--trace] [--json]
+    python3 -m opportunity_miner.cli [--top N] [--trace] [--json]\n    python3 -m opportunity_miner.cli --format markdown|csv [--output FILE]
 """
 
 import argparse
 import json
 
 from .pipeline import run_pipeline
+from .report import to_csv, to_markdown
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,12 +16,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--top", type=int, default=10, help="opportunities to show")
     parser.add_argument("--trace", action="store_true", help="print the full agent trace")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
+    parser.add_argument("--format", choices=["text", "json", "markdown", "csv"],
+                        default="text", help="output format (default: text)")
+    parser.add_argument("--output", help="write the report to this file instead of stdout")
     args = parser.parse_args(argv)
 
     result = run_pipeline()
     top = result.opportunities[: args.top]
 
-    if args.json:
+    if args.format in ("markdown", "csv"):
+        rendered = (to_markdown if args.format == "markdown" else to_csv)(
+            result, top=args.top)
+        if args.output:
+            with open(args.output, "w", encoding="utf-8") as fh:
+                fh.write(rendered)
+            print(f"Wrote {args.format} backlog report to {args.output}")
+        else:
+            print(rendered, end="")
+        return 0
+
+    if args.json or args.format == "json":
         print(json.dumps({
             "period_days": result.period_days,
             "opportunities": [{
