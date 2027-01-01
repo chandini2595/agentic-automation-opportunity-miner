@@ -208,3 +208,42 @@ class TestReportExport(unittest.TestCase):
         with redirect_stdout(out):
             self.assertEqual(main(["--format", "markdown", "--top", "5"]), 0)
         self.assertIn("Automation Opportunity Backlog", out.getvalue())
+
+
+class TestCostModel(unittest.TestCase):
+    """Payback = build hours / (risk-adjusted hours saved - run hours)."""
+
+    def test_quick_win_for_cheap_build_high_saving(self):
+        from opportunity_miner.cost_model import estimate_payback
+        p = estimate_payback("invoice_status", "copilot_studio", 8.0)
+        self.assertEqual(p.net_hours_per_month, 7.0)
+        self.assertLessEqual(p.payback_months, 3)
+        self.assertEqual(p.verdict, "quick_win")
+
+    def test_not_worthwhile_when_run_cost_eats_saving(self):
+        from opportunity_miner.cost_model import estimate_payback
+        p = estimate_payback("vpn_access", "custom_agent", 2.0)
+        self.assertIsNone(p.payback_months)
+        self.assertEqual(p.verdict, "not_worthwhile")
+
+    def test_keep_human_has_no_payback(self):
+        from opportunity_miner.cost_model import estimate_payback
+        p = estimate_payback("nda_review", "keep_human", 5.0)
+        self.assertIsNone(p.payback_months)
+        self.assertEqual(p.verdict, "keep_human")
+
+    def test_report_includes_payback_columns(self):
+        from opportunity_miner.pipeline import run_pipeline
+        from opportunity_miner.report import to_csv, to_markdown
+        result = run_pipeline()
+        self.assertIn("payback_months", to_csv(result).splitlines()[0])
+        self.assertIn("Payback", to_markdown(result))
+
+
+    def test_volume_scale_turns_slow_into_quick_win(self):
+        from opportunity_miner.cost_model import estimate_payback
+        base = estimate_payback("invoice_status", "copilot_studio", 0.8)
+        scaled = estimate_payback("invoice_status", "copilot_studio", 0.8,
+                                  volume_scale=20)
+        self.assertEqual(base.verdict, "not_worthwhile")
+        self.assertEqual(scaled.verdict, "quick_win")
