@@ -72,14 +72,19 @@ python3 -m opportunity_miner.cli --trace
 # Machine-readable output
 python3 -m opportunity_miner.cli --json
 
-# Shareable backlog report (Markdown for docs, CSV for spreadsheets)
+# Shareable backlog report (Markdown for docs, CSV for spreadsheets;
+# both include build-hours and payback-period estimates per opportunity)
 python3 -m opportunity_miner.cli --format markdown --output backlog.md
 python3 -m opportunity_miner.cli --format csv --top 11
+
+# Payback sensitivity at enterprise-queue volume (mock queue is tiny:
+# at 1x almost nothing pays back, which is itself the honest finding)
+python3 -m opportunity_miner.cli --format markdown --volume-scale 20
 
 # Web dashboard (then open http://127.0.0.1:8000)
 python3 -m opportunity_miner.web --port 8000
 
-# Tests (32 unit tests)
+# Tests (37 unit tests)
 python3 -m unittest discover -s tests -v
 
 # Evaluation against golden labels
@@ -116,7 +121,7 @@ From `python3 eval/run_eval.py` on the bundled mock data:
 | Classifier accuracy vs golden labels | 1.000 (65/65) |
 | Mean cluster purity | 1.000 |
 | Precision@5 (ranked top-5 vs expected top-5) | 0.600 (3/5) |
-| Unit tests | 32 passing |
+| Unit tests | 37 passing |
 
 The precision@5 gap is informative, not hidden: the golden "expected top"
 list was written from volume × automatability intuition (password resets,
@@ -175,7 +180,7 @@ scores and low-confidence human routing are built in.
 - Real connectors: ServiceNow / Workday / Jira ticket ingestion; identity
   and approval integrations for write actions.
 - Embedding-based clustering to discover workflows not in the known catalog.
-- Cost model (build + run + error cost) and payback period per opportunity.
+- Error-cost modelling on top of the build/run payback model (cost of a wrong automated answer, by workflow).
 - Feedback loop: pilot outcomes (deflection rate, escalation rate, CSAT)
   fed back into profile scores and the evaluator.
 
@@ -197,9 +202,10 @@ agentic-automation-opportunity-miner/
 │   ├── pipeline.py           # orchestrator + trace
 │   ├── cli.py                # command-line report
 │   ├── report.py             # Markdown/CSV backlog export
+│   ├── cost_model.py         # build/run cost + payback estimate
 │   └── web.py                # stdlib web dashboard
 ├── eval/run_eval.py
-└── tests/test_miner.py       # 32 unit tests
+└── tests/test_miner.py       # 37 unit tests
 ```
 
 ## Author
