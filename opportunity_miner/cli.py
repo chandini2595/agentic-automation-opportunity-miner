@@ -7,6 +7,7 @@ Usage:
 import argparse
 import json
 
+from .cost_model import estimate_payback
 from .pipeline import run_pipeline
 from .report import to_csv, to_markdown
 
@@ -19,6 +20,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=["text", "json", "markdown", "csv"],
                         default="text", help="output format (default: text)")
     parser.add_argument("--output", help="write the report to this file instead of stdout")
+    parser.add_argument("--volume-scale", type=float, default=1.0,
+                        help="payback sensitivity: scale ticket volume (e.g. 20)")
     args = parser.parse_args(argv)
 
     result = run_pipeline()
@@ -26,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.format in ("markdown", "csv"):
         rendered = (to_markdown if args.format == "markdown" else to_csv)(
-            result, top=args.top)
+            result, top=args.top, volume_scale=args.volume_scale)
         if args.output:
             with open(args.output, "w", encoding="utf-8") as fh:
                 fh.write(rendered)
@@ -46,6 +49,10 @@ def main(argv: list[str] | None = None) -> int:
                 "risk_adjusted_hours": o.roi.risk_adjusted_hours,
                 "roi_score": o.roi.score, "approach": o.approach,
                 "gate": o.gate, "examples": o.cluster.examples,
+                "payback_months": estimate_payback(
+                    o.workflow, o.approach, o.roi.risk_adjusted_hours, args.volume_scale).payback_months,
+                "payback_verdict": estimate_payback(
+                    o.workflow, o.approach, o.roi.risk_adjusted_hours, args.volume_scale).verdict,
             } for o in top],
         }, indent=2))
         return 0
